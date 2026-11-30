@@ -4,8 +4,6 @@ const showGraphBtn = document.querySelector('#showGraph');
 const timeFrame = document.querySelector('#timeFrame');
 const graph = document.querySelector('#graph');
 const chartStatusMessage = document.querySelector('#chartStatusMessage');
-
-// elements from app.js
 const locationText = document.querySelector('#location');
 const resultSection = document.querySelector('#result');
 
@@ -30,6 +28,8 @@ function clearGraph(){
 //Get the inputed city
 function getCity(){
     if(!locationText.textContent.trim()) return "";
+
+    //get just the city name from the location e.g. ["Kelowna", "Canada"]
     return locationText.textContent.split(",")[0].trim();
 }
 
