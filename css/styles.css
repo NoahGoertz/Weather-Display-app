@@ -85,7 +85,7 @@ button:focus-visible {
 #result h2 {
     margin-top: 0;
 }
-
+#hourlyChartContainer,
 #chartContainer {
     margin-top: 1.25rem;
     padding: 1rem;
