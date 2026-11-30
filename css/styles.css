@@ -13,7 +13,8 @@ body {
     line-height: 1.5;
 }
 
-main {
+main,
+#favsContainer {
     max-width: 600px;
     margin: 3rem auto;
     padding: 1.5rem;
@@ -72,7 +73,8 @@ button:focus-visible {
     margin-top: 1.25rem;
 }
 
-#result {
+#result, 
+#favList {
     margin-top: 1.25rem;
     padding: 1rem;
     background-color: #eef4fa;
@@ -99,6 +101,19 @@ button:focus-visible {
     white-space: nowrap;
 }
 
+#favList button {
+    width: 100%;
+    text-align: left;
+    background-color: white;
+    color: #194d80;
+    border: 1px solid #d6dfe8;
+    font-weight: bold;
+}
+
+#favList button:hover {
+    background-color: #dce7f3;
+}
+
 
 @media (min-width: 38rem) {
     form {
@@ -109,5 +124,28 @@ button:focus-visible {
     form label,
     form button {
         flex-shrink: 0;
+    }
+    
+}
+
+@media (min-width: 58rem) {
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    main, #favsContainer {
+        margin: 0;
+        width: 100%;
+    }
+
+    main {
+        max-width: 600px;
+    }
+
+    #favsContainer {
+        max-width: 300px;
     }
 }
