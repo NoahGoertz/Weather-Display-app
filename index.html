@@ -18,59 +18,111 @@
             <button type="submit">Search</button>
         </form>
 
-        <p id="statusMessage" role="status" aria-live="polite">Enter a city to see its temperature.</p>
+        <p id="statusMessage" role="status" aria-live="polite"></p>
 
-        <section id="result" aria-labelledby="result-heading" hidden>
-            <h2 id="result-heading">Weather Result</h2>
-            <p>Location: <span id="location"></span></p>
-            <p>Celsius: <span id="celsius"></span></p>
-            <p>Fahrenheit: <span id="fahrenheit"></span></p>
-        </section>
+ 
+        <!-- Modified: Separate chart controls and weather display for responsive layout -->
+        <div class="weather-layout">
 
-        <hr>
+            <!-- left column: chart controls and historical comparison -->
+            <div id="controlsPanel">
 
-        <section>
-            <button type="button" id="showGraph">
-                Show past weather graph
-            </button>
+                <section aria-labelledby="controls-heading">
+                    <h2 id="controls-heading">Chart Controls</h2>
 
-            <br><br>
+                    <!-- original chart toggle, retained for compatibility -->
+                    <button type="button" id="showGraph">
+                        Show past weather graph
+                    </button>
 
-            <section id="chart">               
+                    <fieldset id="timeFrame">
+                        <legend>Select a Time Frame:</legend>
 
-                <fieldset id="timeFrame">
-                    <legend>Select a Time Frame:</legend>
+                        <div class="graph-buttons">
+                            <button type="button" id="showHourly">
+                                24 Hour
+                            </button>
 
-                    <div class="graph-buttons">
-                        <button type="button" id="showHourly">
-                            Show 24-hour graph
-                        </button>
-                    
-                        <button type="button" id="show7Days">
-                            Show 7-day graph
-                        </button>
-                    
-                        <button type="button" id="show31Days">
-                            Show 31-day graph
-                        </button>
+                            <button type="button" id="show7Days">
+                                7 Day
+                            </button>
+
+                            <button type="button" id="show31Days">
+                                31 Day
+                            </button>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <!-- added: historical comparison controls in the left column -->
+                <section id="historySection" aria-labelledby="history-heading">
+                    <h2 id="history-heading">Historical Weather</h2>
+
+                    <label for="historyYear">Compare with:</label>
+                    <select id="historyYear">
+                        <option value="1">1 Year Ago</option>
+                        <option value="2">2 Years Ago</option>
+                        <option value="3">3 Years Ago</option>
+                        <option value="5">5 Years Ago</option>
+                    </select>
+
+                    <label for="historyPeriod">Time Period:</label>
+                    <select id="historyPeriod">
+                        <option value="day">Same Day</option>
+                        <option value="week">Same Week</option>
+                        <option value="month">Same Month</option>
+                    </select>
+
+                    <button type="button" id="compareHistory">
+                        Compare Weather
+                    </button>
+
+                    <p id="historyStatus" role="status" aria-live="polite">
+                        Search for a city first.
+                    </p>
+
+                    <div id="historyResult" hidden>
+                        <h3>Weather Comparison</h3>
+                        <p id="historyDates"></p>
                     </div>
-                    
-                </fieldset>
+                </section>
+            </div>
 
-                <h2 id="chartHead">Past Weather Chart:</h2>
-                <p id="chartStatusMessage" role="status" aria-live="polite" >Enter a city and enable chart to see graph.</p>
-                
-                <div id="chartContainer">
-                    <canvas id="graph" aria-label="Weather chart" role="img"></canvas>
-                </div>
-                
-            </section>
-        </section>
+            <!-- Right column: current weather and shared chart -->
+            <div id="displayPanel">
+
+                <section id="result" aria-labelledby="result-heading" hidden>
+                    <h2 id="result-heading">Weather Result</h2>
+                    <p>Location: <span id="location"></span></p>
+                    <p>Celsius: <span id="celsius"></span></p>
+                    <p>Fahrenheit: <span id="fahrenheit"></span></p>
+                </section>
+
+                <section id="chartSection">
+                    <section id="chart" aria-labelledby="chartHead">
+                        <h2 id="chartHead">Past Weather Chart:</h2>
+
+                        <p id="chartStatusMessage" role="status" aria-live="polite">
+                            Enter a city and enable chart to see graph.
+                        </p>
+
+                        <div id="chartContainer">
+                            <canvas id="graph"
+                                    aria-label="Weather chart"
+                                    role="img">
+                            </canvas>
+                        </div>
+                    </section>
+                </section>
+
+            </div>
+        </div>
 
     </main>
 
     <script type="module" src="js/app.js"></script>
     <script type="module" src="js/chart.js"></script>
     <script type="module" src="js/hourly.js"></script>
+    <script type="module" src="js/history.js"></script>
 </body>
 </html>

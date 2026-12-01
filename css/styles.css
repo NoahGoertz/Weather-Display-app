@@ -94,13 +94,6 @@ button:focus-visible {
     border-radius: 6px;
 }
 
-.radio {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    white-space: nowrap;
-}
-
 #favList button {
     width: 100%;
     text-align: left;
@@ -147,5 +140,89 @@ button:focus-visible {
 
     #favsContainer {
         max-width: 300px;
+    }
+}
+
+#statusMessage:empty {
+    display: none;
+}
+
+/* Added: Responsive layout for weather controls and results */
+
+/* Mobile layout */
+.weather-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+#controlsPanel,
+#displayPanel {
+    min-width: 0;
+}
+
+#controlsPanel section {
+    margin-bottom: 1.5rem;
+}
+
+.graph-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#timeFrame {
+    margin-top: 1rem;
+}
+
+#historySection label,
+#historySection select {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+#compareHistory {
+    width: 100%;
+    margin-top: 0.75rem;
+}
+
+#chartContainer {
+    width: 100%;
+    min-width: 0;
+}
+
+#result {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* Desktop layout */
+@media (min-width: 58rem) {
+
+    body {
+        display: block;
+    }
+
+    main {
+        display: block;
+        width: 100%;
+        max-width: 1150px;
+        margin: 1.5rem auto;
+    }
+
+    .weather-layout {
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    #controlsPanel {
+        grid-column: 1;
+    }
+
+    #displayPanel {
+        grid-column: 2;
     }
 }

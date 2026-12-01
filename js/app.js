@@ -81,7 +81,7 @@ form.addEventListener("submit", async (event) => {
         fahrenheitText.textContent = `${fahrenheit.toFixed(1)} °F`;
 
         result.hidden = false;
-        statusMessage.textContent = "Weather loaded.";
+        statusMessage.textContent = "";
     } catch (error) {
         // Handle API and network errors
         statusMessage.textContent = error.message;
