@@ -10,18 +10,22 @@ const resultSection = document.querySelector('#result');
 let enableChart = false;
 let weatherChart = null;
 
-// Get the disired number of days to diplay from the radio buttons
-function getNumDays(){
-    const days = timeFrame.querySelector('input[name="timeFrame"]:checked');
-    return days ? Number(days.value) : 7;
+// MODIFIED: store the selected number of days instead of reading radio buttons
+let selectedDays = 7;
+
+function getNumDays() {
+    return selectedDays;
 }
 
-// Clear the graph
-function clearGraph(){
-    if(weatherChart){
-        weatherChart.destroy();
-        weatherChart = null;
+// MODIFIED: Allow the daily and hourly charts to share one canvas
+function clearGraph() {
+    const existingChart = Chart.getChart(graph);
+
+    if (existingChart) {
+        existingChart.destroy();
     }
+
+    weatherChart = null;
     graph.removeAttribute("aria-label");
 }
 
@@ -178,3 +182,27 @@ async function updateGraph(city, days) {
         chartStatusMessage.textContent = error.message;
     }
 }
+
+// Added: Change the daily chart using buttons
+const show7DaysBtn = document.querySelector("#show7Days");
+const show31DaysBtn = document.querySelector("#show31Days");
+
+show7DaysBtn.addEventListener("click", async () => {
+    selectedDays = 7;
+
+    const city = getCity();
+
+    if (city !== "") {
+        await updateGraph(city, selectedDays);
+    }
+});
+
+show31DaysBtn.addEventListener("click", async () => {
+    selectedDays = 31;
+
+    const city = getCity();
+
+    if (city !== "") {
+        await updateGraph(city, selectedDays);
+    }
+});
